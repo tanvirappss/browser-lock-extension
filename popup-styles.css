@@ -1,0 +1,306 @@
+/**
+ * V Browser Lock - Popup Styles
+ * © V Technologies
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  min-height: 200px;
+  background: #111;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ── Header ─────────────────────────────── */
+.header {
+  text-align: center;
+  padding: 24px 20px 16px;
+}
+
+.header.compact {
+  padding: 16px 20px 12px;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 8px 0 4px;
+}
+
+.header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+  flex: 1;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4cd964;
+}
+
+.status-badge.locked .status-dot {
+  background: #ff4757;
+}
+
+.status-badge.locked {
+  background: rgba(255,71,87,0.1);
+}
+
+/* ── Content ────────────────────────────── */
+.content {
+  padding: 0 16px 16px;
+}
+
+/* ── Buttons ────────────────────────────── */
+.btn-lock {
+  width: 100%;
+  padding: 14px;
+  background: #4A90E2;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+  margin-bottom: 16px;
+}
+
+.btn-lock:hover { background: #3a7bd5; }
+.btn-lock:active { transform: scale(0.98); }
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #4A90E2;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btn-primary:hover { background: #3a7bd5; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255,255,255,0.06);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #4A90E2;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+/* ── Settings ───────────────────────────── */
+.settings-group {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.setting-row:last-child { border-bottom: none; }
+
+.setting-label span {
+  display: block;
+}
+
+.setting-label span:first-child {
+  font-size: 13px;
+  color: #ddd;
+}
+
+.setting-desc {
+  font-size: 11px !important;
+  color: #666 !important;
+  margin-top: 2px;
+}
+
+/* ── Toggle Switch ──────────────────────── */
+.toggle {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #333;
+  border-radius: 24px;
+  transition: 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px; width: 18px;
+  left: 3px; bottom: 3px;
+  background: #888;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #4A90E2;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+/* ── Select ─────────────────────────────── */
+.select-input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #ccc;
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.select-input option {
+  background: #1a1a1a;
+  color: #ccc;
+}
+
+/* ── Form ───────────────────────────────── */
+.form-group {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #4A90E2;
+}
+
+.form-group input::placeholder {
+  color: #555;
+}
+
+.error-msg {
+  color: #ff4757;
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.question-text {
+  font-size: 13px;
+  color: #aaa;
+  padding: 4px 0;
+}
+
+/* ── Actions ────────────────────────────── */
+.actions-group {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Footer ─────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 12px;
+  font-size: 11px;
+  color: #444;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}

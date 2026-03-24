@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V Browser Lock</title>
+  <link rel="stylesheet" href="popup-styles.css">
+</head>
+<body>
+  <!-- Setup Screen -->
+  <div id="setupScreen" class="screen hidden">
+    <div class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1>V Browser Lock</h1>
+      <p class="subtitle">Create your password to get started</p>
+    </div>
+    <div class="form-group">
+      <input type="password" id="setupPassword" placeholder="Create password" autocomplete="new-password">
+      <input type="password" id="setupConfirm" placeholder="Confirm password" autocomplete="new-password">
+      <input type="text" id="securityQuestion" placeholder="Security question (optional)">
+      <input type="text" id="securityAnswer" placeholder="Security answer (optional)">
+      <div class="error-msg" id="setupError"></div>
+      <button class="btn-primary" id="setupBtn">Set Up Lock</button>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="mainScreen" class="screen hidden">
+    <div class="header compact">
+      <div class="header-row">
+        <div class="logo-small">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <span class="brand-name">V Browser Lock</span>
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span class="status-text">Unlocked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Lock Now -->
+      <button class="btn-lock" id="lockNowBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Lock Now
+      </button>
+
+      <!-- Settings -->
+      <div class="settings-group">
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>Auto-Lock</span>
+            <span class="setting-desc">Lock after inactivity</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="autoLockToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" id="timeoutRow">
+          <div class="setting-label">
+            <span>Timeout</span>
+          </div>
+          <select id="timeoutSelect" class="select-input">
+            <option value="1">1 min</option>
+            <option value="5" selected>5 min</option>
+            <option value="10">10 min</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>Lock on Startup</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="startupLockToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>Lock Sound</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="lockSoundToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-group">
+        <button class="btn-secondary" id="changePasswordBtn">Change Password</button>
+        <button class="btn-secondary" id="resetPasswordBtn">Reset Password</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>v1.0.0 · V Technologies</span>
+    </div>
+  </div>
+
+  <!-- Change Password Screen -->
+  <div id="changePasswordScreen" class="screen hidden">
+    <div class="header compact">
+      <button class="back-btn" id="changeBackBtn">← Back</button>
+      <h2>Change Password</h2>
+    </div>
+    <div class="form-group">
+      <input type="password" id="currentPassword" placeholder="Current password">
+      <input type="password" id="newPassword" placeholder="New password">
+      <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+      <div class="error-msg" id="changeError"></div>
+      <button class="btn-primary" id="changeConfirmBtn">Update Password</button>
+    </div>
+  </div>
+
+  <!-- Reset Password Screen -->
+  <div id="resetPasswordScreen" class="screen hidden">
+    <div class="header compact">
+      <button class="back-btn" id="resetBackBtn">← Back</button>
+      <h2>Reset Password</h2>
+    </div>
+    <div class="form-group">
+      <p class="question-text" id="resetQuestionText"></p>
+      <input type="text" id="resetAnswer" placeholder="Security answer">
+      <input type="password" id="resetNewPassword" placeholder="New password">
+      <input type="password" id="resetConfirmPassword" placeholder="Confirm new password">
+      <div class="error-msg" id="resetError"></div>
+      <button class="btn-primary" id="resetConfirmBtn">Reset Password</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
